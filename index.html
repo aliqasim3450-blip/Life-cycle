@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Life Cycle Story</title>
+<meta name="claude:search" content="A colorful beginner’s guide to life cycles. Watch a butterfly, frog or plant move through its stages, compare them, read the good and bad sides, see product and software life cycles, and take a short quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef8f2;--card:#fff;--ink:#173b36;--green:#1f9d6b;--sun:#ffc43d;--pink:#f2618f;--sky:#d5ecfb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10211f;--card:#19302d;--ink:#e6f5ee;--sky:#1d3a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10211f;--card:#19302d;--ink:#e6f5ee;--sky:#1d3a4a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Nunito,sans-serif}
+main{max-width:760px;margin:auto;padding:20px}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,4rem);margin:30px 0 10px}
+h2{font-size:2rem;margin:60px 0 12px}
+button{font:700 1rem Nunito,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--green);border-radius:30px;padding:8px 16px;margin:4px;cursor:pointer}
+button.on{background:var(--green);color:#fff}
+.note{background:var(--sun);color:#3b2a00;padding:18px;transform:rotate(-1deg);border-radius:6px}
+#ring{position:relative;width:min(340px,100%);aspect-ratio:1;margin:auto;border-radius:50%}
+#ring::before{content:"";position:absolute;inset:14%;border:5px dashed var(--green);border-radius:50%}
+.dot{position:absolute;width:68px;height:68px;margin:-34px;padding:0;font-size:2rem;transition:.3s}
+.dot.on{transform:scale(1.3);background:var(--sun)}
+#middle{position:absolute;inset:30%;display:grid;place-content:center;text-align:center;font-size:3.5rem}
+#info{background:var(--sky);border-radius:20px;padding:4px 20px;min-height:190px}
+.center{text-align:center}
+.diary{border-left:6px dotted var(--pink);padding-left:20px}
+details{border-bottom:2px solid var(--green);padding:12px 0}
+summary{font-weight:700;cursor:pointer}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--card)}
+td,th{border:1px solid var(--green);padding:8px;text-align:left}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.two div{padding:6px 20px;border-top:8px solid var(--green);background:var(--card)}
+.two div+div{border-color:var(--pink)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px}
+.bars button{flex:1;margin:0;padding:4px;border-radius:12px 12px 0 0;font-size:.85rem}
+.chat p{background:var(--card);padding:12px 18px;border-radius:20px 20px 20px 4px;max-width:85%}
+.chat p.me{margin-left:auto;background:var(--green);color:#fff;border-radius:20px 20px 4px 20px}
+</style>
+</head>
+<body>
+<main>
+<h1>🌱 The Life Cycle Story</h1>
+<p>Look around you. The mango tree outside, the mosquito near your ear, your pet, even you. Every living thing has a beginning, a time to grow, a time to make new life, and an end. That journey is called a <b>life cycle</b>.</p>
+<p class="note"><b>In one line:</b> a life cycle is the series of stages a living thing goes through, from the start of its life until it creates the next generation, so the story can begin again.</p>
+
+<p>Why “cycle”? Because it goes round like a wheel. A hen lays an egg, the egg becomes a chick, the chick becomes a hen, and that hen lays another egg. One hen will not live forever, but hens as a family carry on.</p>
+
+<h2>Watch the wheel turn</h2>
+<p class="center">
+<button data-life="butterfly" class="pick on">Butterfly</button>
+<button data-life="frog" class="pick">Frog</button>
+<button data-life="plant" class="pick">Bean plant</button>
+</p>
+<div id="ring"><div id="middle"></div></div>
+<p class="center"><button id="next">Next stage</button> <button id="play">Play</button></p>
+<div id="info" aria-live="polite"></div>
+
+<h2>A bean’s diary</h2>
+<div class="diary">
+<p><b>Day 1.</b> I am a seed. I look dead, but I am only sleeping. Inside me is a tiny baby plant and a packed lunch.</p>
+<p><b>Day 4.</b> Water woke me up! My root went down first, because a drink matters more than a view.</p>
+<p><b>Day 10.</b> Two leaves are open. Now I make my own food using sunlight, water and air.</p>
+<p><b>Day 45.</b> I have flowers. Bees visit and help with pollination.</p>
+<p><b>Day 70.</b> My pods are full of seeds. I am getting old and dry, but my children are ready.</p>
+</div>
+<p>The days are only an example. Real timing changes with the type of bean and the weather.</p>
+
+<h2>So how does it work?</h2>
+<div class="chat">
+<p class="me">What keeps the cycle moving?</p>
+<p>Growth and reproduction. A young one eats, gets bigger, becomes an adult and then produces young ones of its own.</p>
+<p class="me">Does everyone grow the same way?</p>
+<p>No. A puppy looks like a small dog and simply grows. A caterpillar looks nothing like a butterfly. That big change in body shape is called <b>metamorphosis</b>.</p>
+<p class="me">What does a living thing need to finish its cycle?</p>
+<p>Food, water, the right temperature, a safe place and some luck. If one is missing, the journey can stop early.</p>
+<p class="me">Is one person’s life a circle too?</p>
+<p>Not really. You will not turn back into a baby! Your life moves baby → child → teenager → adult → old age. The circle happens across generations, when children are born.</p>
+</div>
+
+<h2>Side by side</h2>
+<div class="scroll"><table>
+<tr><th>Living thing</th><th>Starts as</th><th>Stages</th><th>Special thing</th></tr>
+<tr><td>🦋 Butterfly</td><td>Egg</td><td>Egg, caterpillar, pupa, adult</td><td>Complete change of body</td></tr>
+<tr><td>🐸 Frog</td><td>Egg</td><td>Egg, tadpole, froglet, adult</td><td>Moves from water to land</td></tr>
+<tr><td>🫘 Bean</td><td>Seed</td><td>Seed, sprout, plant, flower, pod</td><td>Makes its own food</td></tr>
+<tr><td>🐔 Hen</td><td>Egg</td><td>Egg, chick, adult</td><td>Egg hatches in about 21 days</td></tr>
+<tr><td>🧍 Human</td><td>Fertilised cell</td><td>Baby, child, teen, adult, elder</td><td>Long childhood for learning</td></tr>
+</table></div>
+
+<h2>The good side and the hard side</h2>
+<div class="two">
+<div><h3>Benefits 👍</h3>
+<p>Life continues even after one living thing dies.</p>
+<p>Old plants and animals break down and return food to the soil.</p>
+<p>Young ones can be a bit different from parents, which helps a species adjust over many generations.</p>
+<p>Caterpillars eat leaves and butterflies drink nectar, so parents and babies do not fight for food.</p>
+<p>Each stage feeds or helps someone else, which keeps nature balanced.</p></div>
+<div><h3>Losses and risks 👎</h3>
+<p>Young stages are weak. Many eggs and babies are eaten.</p>
+<p>Growing takes a lot of time and energy.</p>
+<p>A drought, flood or pollution can break one stage, and then the next never happens.</p>
+<p>If too few reach adulthood, a species can slowly disappear.</p>
+<p>Some pests, like mosquitoes, have fast cycles, so they multiply quickly and spread disease.</p></div>
+</div>
+
+<h2>Things have life cycles too</h2>
+<p>A phone is not alive, but it also gets born, becomes popular and then fades. Businesses call this the <b>product life cycle</b>. Tap a bar.</p>
+<div class="bars">
+<button class="bar" style="height:35%" data-t="Introduction: the product is new. Few people know it, ads cost a lot and profit is small or zero.">Start</button>
+<button class="bar" style="height:70%" data-t="Growth: more people buy it, sales rise fast and competitors start copying.">Growth</button>
+<button class="bar" style="height:100%" data-t="Maturity: sales are at the top. Almost everyone who wants it has it, so companies fight on price.">Peak</button>
+<button class="bar" style="height:50%" data-t="Decline: something newer arrives. Think of DVD players after online streaming.">Decline</button>
+</div>
+<p id="barText" aria-live="polite"></p>
+
+<h3>And software? 💻</h3>
+<p>Coders use the <b>Software Development Life Cycle (SDLC)</b>:</p>
+<ol>
+<li><b>Plan:</b> what problem are we solving?</li>
+<li><b>Analyse:</b> what do users need?</li>
+<li><b>Design:</b> how will it look and work?</li>
+<li><b>Code:</b> build it.</li>
+<li><b>Test:</b> find the bugs.</li>
+<li><b>Deploy:</b> give it to users.</li>
+<li><b>Maintain:</b> fix and improve, then plan again.</li>
+</ol>
+<p><b>Gain:</b> fewer surprises, better teamwork and control over money and time. <b>Pain:</b> it takes patience, paperwork can grow, and a very strict plan is hard to change.</p>
+
+<h2>Quick check ✨</h2>
+<p><b>Which stage comes after a caterpillar?</b></p>
+<button class="ans">Egg</button><button class="ans" data-ok="1">Pupa</button><button class="ans">Tadpole</button>
+<p id="result" aria-live="polite"></p>
+
+<h2>Last thought</h2>
+<p>A life cycle teaches a simple thing: nothing stays the same, and every stage has a job. The quiet seed, the hungry caterpillar and the noisy child are all getting ready for what comes next. Protect one stage, and you protect the whole circle. 🌍</p>
+</main>
+<script>
+// Each life cycle is a list of [picture, name, story]
+var lives = {
+ butterfly: [
+  ["🥚","Egg","A female lays tiny eggs on a leaf. She picks the plant carefully, because that leaf is the baby’s first food. Hatching often takes a few days."],
+  ["🐛","Caterpillar","This stage is all about eating. It grows so fast that it sheds its skin several times."],
+  ["🛡️","Pupa","It stays still inside a hard case called a chrysalis. Inside, its body is being rebuilt."],
+  ["🦋","Butterfly","Out comes an adult with wings. It drinks nectar, finds a partner and lays eggs. The wheel starts again."]],
+ frog: [
+  ["🫧","Frogspawn","A frog lays many eggs in water, covered in soft jelly for protection."],
+  ["🐟","Tadpole","It has a tail and breathes with gills, much like a little fish."],
+  ["🦎","Froglet","Legs appear, lungs develop and the tail slowly shrinks."],
+  ["🐸","Adult frog","It can live on land, but usually returns to water to lay eggs."]],
+ plant: [
+  ["🫘","Seed","The seed waits for water, air and warmth."],
+  ["🌱","Sprout","A root grows down and a shoot grows up."],
+  ["🌿","Young plant","Leaves make food by photosynthesis."],
+  ["🌸","Flower","After pollination, the flower can form seeds."],
+  ["🫛","Pod","Seeds ripen inside the pod, fall or get planted, and begin again."]]
+};
+var current = "butterfly", step = 0, timer = null;
+var ring = document.getElementById("ring");
+
+function show(i) {
+  step = i;
+  var s = lives[current][i];
+  document.getElementById("middle").textContent = s[0];
+  document.getElementById("info").innerHTML = "<h3>" + (i + 1) + ". " + s[1] + "</h3><p>" + s[2] + "</p>";
+  document.querySelectorAll(".dot").forEach(function (d, n) { d.classList.toggle("on", n === i); });
+}
+function draw() {
+  document.querySelectorAll(".dot").forEach(function (d) { d.remove(); });
+  var list = lives[current];
+  list.forEach(function (s, i) {
+    var angle = i / list.length * 2 * Math.PI - Math.PI / 2;
+    var b = document.createElement("button");
+    b.className = "dot";
+    b.textContent = s[0];
+    b.setAttribute("aria-label", s[1]);
+    b.style.left = 50 + 36 * Math.cos(angle) + "%";
+    b.style.top = 50 + 36 * Math.sin(angle) + "%";
+    b.onclick = function () { show(i); };
+    ring.appendChild(b);
+  });
+  show(0);
+}
+function next() { show((step + 1) % lives[current].length); }
+document.getElementById("next").onclick = next;
+document.getElementById("play").onclick = function () {
+  if (timer) { clearInterval(timer); timer = null; this.textContent = "Play"; }
+  else { timer = setInterval(next, 3500); this.textContent = "Pause"; }
+};
+document.querySelectorAll(".pick").forEach(function (b) {
+  b.onclick = function () {
+    current = b.dataset.life;
+    document.querySelectorAll(".pick").forEach(function (x) { x.classList.toggle("on", x === b); });
+    draw();
+  };
+});
+document.querySelectorAll(".bar").forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll(".bar").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.getElementById("barText").textContent = b.dataset.t;
+  };
+});
+document.querySelectorAll(".ans").forEach(function (b) {
+  b.onclick = function () {
+    document.getElementById("result").textContent = b.dataset.ok ? "Yes! 🎉 The caterpillar becomes a pupa." : "Not this one. Think about the hard case it rests in.";
+  };
+});
+draw();
+</script>
+</body>
+</html>
